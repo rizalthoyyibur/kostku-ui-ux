@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #2193b0;
+  --primary-light: #6dd5ed;
+  --text-dark: #333;
+  --text-light: #777;
+  --bg-light: #f4f7f6;
+  --card-bg: #fff;
+  --status-paid: #28a745;
+  --status-pending: #ffc107;
+  --status-late: #dc3545;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: var(--bg-light);
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: var(--card-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.back-btn {
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  background: rgba(0,0,0,0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.overview-card {
+  background: var(--card-bg);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.overview-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.overview-item {
+  padding: 10px;
+  border-radius: 8px;
+  color: #fff;
+  text-align: center;
+  flex: 1;
+  margin: 0 5px;
+}
+
+.overview-item.available { background: var(--status-paid); }
+.overview-item.occupied { background: var(--status-pending); }
+.overview-item.total { background: var(--primary-light); }
+
+.transaction-card {
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.transaction-card h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  color: var(--primary-color);
+}
+
+.transaction-card p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.status.paid { background: var(--status-paid); }
+.status.pending { background: var(--status-pending); }
+.status.late { background: var(--status-late); }
+
+/* Bottom Navigation */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: var(--card-bg);
+  padding: 10px 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.3s ease;
+}
+
+.nav-item i {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.nav-item.active {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.nav-item:hover {
+  color: var(--primary-color);
+}

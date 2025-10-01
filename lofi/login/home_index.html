@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisma Satya - Home</title>
+  <link rel="stylesheet" href="home_style.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1>Wisma Satya</h1>
+      </div>
+      <div class="header-right">
+        <div class="notification-wrapper">
+          <i class="fas fa-bell notification-icon" id="notifBtn"></i>
+          <!-- Dropdown Notifikasi -->
+          <div class="notif-dropdown" id="notifDropdown">
+            <p><strong>Notifikasi</strong></p>
+            <ul>
+              <li>💰 Rina Dewi (J10) belum bayar, jatuh tempo 15 Okt</li>
+              <li>🔧 Perawatan AC dijadwalkan 20 Okt</li>
+              <li>📢 Air PAM dimatikan 5 Okt untuk perbaikan</li>
+            </ul>
+          </div>
+        </div>
+        <img src="https://tse3.mm.bing.net/th/id/OIP.VQZENX38M1rTx2b2Ptq7-QHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" 
+             alt="User Profile" class="profile-picture">
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- Overview -->
+      <section class="overview-card">
+        <h2>Ringkasan Kost Anda</h2>
+        <div class="overview-grid">
+          <div class="overview-item available">
+            <h3>Kamar Tersedia</h3>
+            <p id="availableRooms">5</p>
+          </div>
+          <div class="overview-item occupied">
+            <h3>Kamar Terisi</h3>
+            <p id="occupiedRooms">15</p>
+          </div>
+          <div class="overview-item total">
+            <h3>Total Kamar</h3>
+            <p id="totalRooms">20</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Room List -->
+      <section class="room-list-section">
+        <h2>Daftar Kamar</h2>
+        <div class="room-filter">
+          <button class="filter-button active" data-status="all">Semua</button>
+          <button class="filter-button" data-status="available">Tersedia</button>
+          <button class="filter-button" data-status="occupied">Terisi</button>
+        </div>
+        <div class="room-list" id="roomList">
+          <!-- Contoh kamar -->
+          <div class="room-card available" data-room-id="R001">
+            <div class="room-header">
+              <h3>Kamar A1</h3>
+              <span class="status available">Tersedia</span>
+            </div>
+            <p>Lantai 1, Dekat Jendela</p>
+            <div class="room-details">
+              <p>Harga: Rp 850.000/bulan</p>
+              <button class="action-button view-details">Lihat Detail</button>
+            </div>
+          </div>
+          <div class="room-card occupied" data-room-id="R002">
+            <div class="room-header">
+              <h3>Kamar B2</h3>
+              <span class="status occupied">Terisi</span>
+            </div>
+            <p>Penghuni: Budi Santoso</p>
+            <div class="room-details">
+              <p>Jatuh Tempo: 25 Okt</p>
+              <button class="action-button view-details">Lihat Detail</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="home_index.html" class="nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="penghuni.html" class="nav-item">
+        <i class="fas fa-users"></i>
+        <span>Penghuni</span>
+      </a>
+      <a href="pembayaran.html" class="nav-item">
+        <i class="fas fa-dollar-sign"></i>
+        <span>Pembayaran</span>
+      </a>
+      <a href="pengaturan.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="home_script.js"></script>
+</body>
+</html>

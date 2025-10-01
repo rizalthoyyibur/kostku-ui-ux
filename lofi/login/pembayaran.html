@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran</title>
+  <link rel="stylesheet" href="pembayaran.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Pembayaran</h1>
+    </header>
+
+    <main class="main-content">
+      <section class="overview-card">
+        <h2>Ringkasan Keuangan</h2>
+        <div class="overview-grid">
+          <div class="overview-item available">
+            <h3>Lunas</h3>
+            <p id="paidCount">12</p>
+          </div>
+          <div class="overview-item occupied">
+            <h3>Menunggu</h3>
+            <p id="pendingCount">5</p>
+          </div>
+          <div class="overview-item total">
+            <h3>Total</h3>
+            <p id="totalPayments">17</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="transaction-list">
+        <h2>Daftar Transaksi</h2>
+        <div id="transactionList">
+          <!-- data transaksi akan diisi JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="home_index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="penghuni.html" class="nav-item">
+        <i class="fas fa-users"></i>
+        <span>Penghuni</span>
+      </a>
+      <a href="pembayaran.html" class="nav-item active">
+        <i class="fas fa-dollar-sign"></i>
+        <span>Pembayaran</span>
+      </a>
+      <a href="pengaturan.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="pembayaran.js"></script>
+</body>
+</html>

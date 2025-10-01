@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #2193b0; /* Biru Wisma Satya */
+    --primary-light: #6dd5ed;
+    --text-dark: #333;
+    --text-light: #777;
+    --bg-light: #f4f7f6;
+    --card-bg: #ffffff;
+    --status-available: #28a745; /* Hijau */
+    --status-occupied: #ffc107; /* Kuning */
+    --status-error: #dc3545; /* Merah */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 500px; /* Maksimum lebar untuk simulasi mobile */
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    min-height: 100vh;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 22px;
+    margin: 0 0 0 10px;
+    font-weight: 600;
+}
+
+.menu-icon, .notification-icon {
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.profile-picture {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 15px;
+    border: 2px solid #fff;
+    object-fit: cover;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1; /* Agar konten mengisi ruang yang tersedia */
+    padding: 20px;
+    overflow-y: auto; /* Memungkinkan scroll jika konten terlalu panjang */
+    padding-bottom: 80px; /* Ruang untuk bottom nav */
+}
+
+.main-content h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Overview Card */
+.overview-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+.overview-card h2 {
+    font-size: 18px;
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.overview-item {
+    padding: 15px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.overview-item.available { background-color: var(--status-available); }
+.overview-item.occupied { background-color: var(--status-occupied); }
+.overview-item.total { background-color: var(--primary-light); }
+
+.overview-item h3 {
+    font-size: 12px;
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.overview-item p {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Room List Section */
+.room-list-section h2 {
+    margin-top: 0;
+    text-align: left;
+}
+
+.room-filter {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-button {
+    background-color: var(--bg-light);
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+}
+
+.filter-button:hover {
+    background-color: #e0e0e0;
+}
+
+.filter-button.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(33, 147, 176, 0.3);
+}
+
+.room-list {
+    display: grid;
+    gap: 15px;
+}
+
+.room-card {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-3px);
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.room-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.room-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin: 0 0 10px 0;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.status.available { background-color: var(--status-available); }
+.status.occupied { background-color: var(--status-occupied); } /* Akan lebih baik jika warna sedikit gelap agar teks kuning lebih terbaca */
+
+.room-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.room-details p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.action-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+}
+
+.action-button:hover {
+    background-color: #1a7b93;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 10px 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky; /* Membuat navbar tetap di bawah */
+    bottom: 0;
+    width: 100%;
+    max-width: 500px; /* Sesuaikan dengan .container */
+    z-index: 1000;
+    margin: 0 auto; /* Tengah di desktop */
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.nav-item:hover {
+    color: var(--primary-color);
+}
+
+/* Responsiveness */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 20px;
+    }
+    .main-content {
+        padding: 15px;
+    }
+    .overview-grid {
+        grid-template-columns: 1fr; /* Stack items on small screens */
+    }
+    .overview-item {
+        padding: 10px;
+    }
+    .filter-button {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+    .room-card {
+        padding: 12px;
+    }
+    .room-header h3 {
+        font-size: 16px;
+    }
+    .status {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+    .action-button {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+}
+.notification-wrapper {
+  position: relative;
+}
+
+.notif-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 280px;
+  z-index: 1000;
+  padding: 10px;
+}
+
+.notif-dropdown p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.notif-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notif-dropdown ul li {
+  font-size: 13px;
+  color: var(--text-dark);
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.notif-dropdown ul li:last-child {
+  border-bottom: none;
+}
+
+.notif-dropdown.active {
+  display: block;
+}
